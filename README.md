@@ -7,7 +7,7 @@ A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 ## Features
 
 - Compare damage, DPS and spell contributions in Current and Overall. Reset Current between fights while Overall keeps counting.
-- Track spell ranks, cooldowns and both racial abilities. Hover over the gold **+** during an upgrade choice to see the reasoning behind a suggestion.
+- Track spell ranks and both racial abilities with fully visible icons during cooldowns. Cooldown data still informs upgrade recommendations. Hover over the gold **+** during an upgrade choice to see the reasoning behind a suggestion.
 - Check character stats and estimated card rarity odds side by side or stacked.
 - Track chests, guardian respawns and boss progress.
 - Customize player, target, party and boss frames, combat text and minimap shape.
