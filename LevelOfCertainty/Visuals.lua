@@ -84,6 +84,20 @@ local function scanSpecial()
   if not r.hasMore or not r.nextCursor then break end; cursor=r.nextCursor
  end
 end
+-- Suppress native StatusBar regions without changing health or cast values.
+local function suppressBarRegions(p,v)
+ for _,bar in ipairs({p:GetChildren()}) do
+  if bar~=v.f and bar:IsObjectType('StatusBar') then
+   local function suppress(r)
+    if not r or not r.GetAlpha or not r.SetAlpha then return end
+    if v.barAlpha[r]==nil then v.barAlpha[r]=r:GetAlpha() end
+    if r:GetAlpha()~=0 then r:SetAlpha(0) end
+   end
+   if bar.GetStatusBarTexture then suppress(bar:GetStatusBarTexture()) end
+   for _,r in ipairs({bar:GetRegions()}) do suppress(r) end
+  end
+ end
+end
 local function style(p)
  local border,glow,name,level,skull=p:GetRegions(); local h=p:GetChildren()
  if not border or not border.GetTexture or border:GetTexture()~='Interface\\Tooltips\\Nameplate-Border' or not h or not h:IsObjectType('StatusBar') then return end
@@ -97,7 +111,7 @@ local function style(p)
  edges[4]:SetPoint('TOPLEFT',f,'TOPRIGHT',0,0); edges[4]:SetPoint('BOTTOMLEFT',f,'BOTTOMRIGHT',0,0); edges[4]:SetWidth(1)
  local label=f:CreateFontString(nil,'OVERLAY'); label:SetFont('Fonts\\FRIZQT__.TTF',10,'OUTLINE'); label:SetPoint('BOTTOM',f,'TOP',0,2)
  local marker=f:CreateTexture(nil,'OVERLAY'); marker:SetPoint('BOTTOM',label,'TOP',0,1); marker:Hide()
- plates[p]={h=h,f=f,label=label,edges=edges,marker=marker,name=name,regions={border,glow,name,level,skull},alpha={}}
+ plates[p]={h=h,f=f,label=label,edges=edges,marker=marker,name=name,regions={border,glow,name,level,skull},alpha={},barAlpha={}}
 end
 local count=-1
 local function scan()
@@ -116,10 +130,25 @@ local function paint()
    if rank>0 and db().world~=false then v.marker:SetTexture(art..(rank==3 and 'Boss' or 'Elite')..'.tga'); v.marker:SetSize(rank==3 and 23 or 18,rank==3 and 23 or 18); v.marker:Show() else v.marker:Hide() end
    if not v.hidden then for i,r in ipairs(v.regions) do v.alpha[i]=r:GetAlpha() end; v.healthAlpha=h:GetAlpha(); v.hidden=true end
    for _,r in ipairs(v.regions) do r:SetAlpha(0) end; h:SetAlpha(0)
-   if h.AzeriteBackdrop then h.AzeriteBackdrop:SetAlpha(0) end
+   if h.AzeriteBackdrop then
+    local r=h.AzeriteBackdrop
+    if v.barAlpha[r]==nil then v.barAlpha[r]=r:GetAlpha() end
+    r:SetAlpha(0)
+   end
+   suppressBarRegions(p,v)
    if hp>lo then f:Show() else f:Hide() end
   else
-   v.f:Hide(); if v.hidden then for i,r in ipairs(v.regions) do r:SetAlpha(v.alpha[i] or 1) end; v.h:SetAlpha(v.healthAlpha or 1); if v.h.AzeriteBackdrop then v.h.AzeriteBackdrop:SetAlpha(1) end; v.hidden=nil end
+   v.f:Hide()
+   -- A hidden plate may be reused. Restore native visuals only on opt-out.
+   if v.hidden and db().plates==false then
+    for i,r in ipairs(v.regions) do
+     -- Azerite styling owns the stock border, glow, level and skull.
+     r:SetAlpha(p.isAzeriteStyled and i~=3 and 0 or (v.alpha[i] or 1))
+    end
+    v.h:SetAlpha(v.healthAlpha or 1)
+    for r,a in pairs(v.barAlpha) do r:SetAlpha(a) end
+    v.barAlpha={}; v.hidden=nil
+   end
   end
  end
 end
@@ -128,6 +157,7 @@ local function setOverlap()
  if overlap~=nil then return end; overlap=false
  local ok,v=pcall(GetCVar,'nameplateMotion'); if ok and v~=nil and v~='' then local success=pcall(SetCVar,'nameplateMotion','0'); overlap=success and GetCVar('nameplateMotion')=='0' end
 end
+
 local driver=CreateFrame('Frame'); local slow,fast=0,0
 driver:SetScript('OnUpdate',function(self,dt)
  if not db() then return end; dt=dt or arg1 or 0; slow=slow+dt; fast=fast+dt

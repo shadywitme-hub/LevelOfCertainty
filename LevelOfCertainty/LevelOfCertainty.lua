@@ -242,10 +242,10 @@ local function readWorld()
  requests={}; kinds={}; if not active() or db.world==false or not AZS_GetWorldAnchors then return end
  local cursor
  for page=1,8 do
-  local ok,r=pcall(AZS_GetWorldAnchors,{kinds={"cache","elite","guardian","boss","finalBoss"}},cursor,256)
+  local ok,r=pcall(AZS_GetWorldAnchors,{kinds={"cache"}},cursor,256)
   if not ok or not r then break end
   for _,e in ipairs(r.entries or {}) do
-   if e.anchorId and (e.kind=="cache" or (db.plates==false and e.state=="alive")) and table.getn(requests)<256 then
+   if e.anchorId and e.kind=="cache" and table.getn(requests)<256 then
     local chest=e.kind=="cache"; local boss=e.kind=="boss" or e.kind=="finalBoss"
     table.insert(requests,{anchorId=e.anchorId,attachment=chest and "position" or "overhead",offset={x=0,y=0,z=chest and 1.8 or .4}})
     cacheTypes[#requests]=chest and e.cacheKind or nil
@@ -261,7 +261,7 @@ local function drawWorld()
  if ok and r then
   local ratio=WorldFrame:GetEffectiveScale()/UIParent:GetEffectiveScale()
   for i,e in ipairs(r.entries or {}) do
-   if e.state=="onScreen" and e.x and e.y and kinds[i] and (kinds[i]=="Chest" or db.plates==false) then
+   if e.state=="onScreen" and e.x and e.y and kinds[i] and kinds[i]=="Chest" then
     n=n+1; local f=icon(world,n,UIParent,2); local size=kinds[i]=="Boss" and 27 or 20
     f:SetWidth(size); f:SetHeight(size); f.tex:SetTexture(ART..kinds[i]..".tga")
     local special=cacheTypes[i]=="boss" or cacheTypes[i]=="cursed"

@@ -2,7 +2,7 @@
 
 A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 
-**[Download v0.2.19-alpha (ZIP)](https://github.com/shadywitme-hub/LevelOfCertainty/releases/download/v0.2.19-alpha/LevelOfCertainty_0.2.19-alpha.zip)** · [Screenshots and release notes](https://github.com/shadywitme-hub/LevelOfCertainty/releases/tag/v0.2.19-alpha)
+**Current source: v0.2.26-alpha** · **[Release downloads](https://github.com/shadywitme-hub/LevelOfCertainty/releases)** · [Gameplay screenshots](https://github.com/shadywitme-hub/LevelOfCertainty/releases/tag/v0.2.19-alpha)
 
 ## Features
 
@@ -15,7 +15,7 @@ A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 
 ## Installation
 
-1. Download `LevelOfCertainty_0.2.19-alpha.zip` using the link above or under **Assets** on the release page.
+1. Download the desired version's `LevelOfCertainty_*.zip` under **Assets** on the release page.
 2. Extract the folder so the file path ends in `Interface/AddOns/LevelOfCertainty/LevelOfCertainty.toc`.
 3. Restart Reborn, enable LevelOfCertainty and enter a run. Keep the bundled UI enabled. No other third-party addon is required.
 
@@ -37,6 +37,7 @@ Click the chart on Current to show Overall. Use **+** on a panel to adjust its b
 | `/loctext` | Open combat text settings |
 | `/locmap round` or `/locmap square` | Choose minimap shape |
 | `/locvisual unlock` or `/locvisual lock` | Move or lock chest arrows |
+| `/locvisual plates` | Toggle custom nameplates and restore native styling |
 | `/locaction` | Toggle the spell tracker |
 | `/locframes` | Toggle custom unit frames |
 | `/lochud native` or `/lochud auto` | Restore the native HUD or resume automatic hiding |

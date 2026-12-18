@@ -1,4 +1,4 @@
-LevelOfCertainty 0.2.19-alpha by Amidamaru
+LevelOfCertainty 0.2.26-alpha by Amidamaru
 Azeroth Survivors Reborn • GPL-3.0 • See LICENSE in the ZIP.
 Spell tracker: hover main spells and active/passive racial icons for tooltips. Native spell details are used when supported; otherwise available ability information is shown. Upgrade + tooltips remain separate.
 Back up your existing addon folder outside AddOns. Install this ZIP's LevelOfCertainty folder inside AddOns. Keep SavedVariables. No separate SDK, Observer, or Survivor UI installation needed. Uses the game's bundled APIs.
@@ -42,3 +42,7 @@ Chest arrows
 Gold points to regular chests, blue to boss chests and purple to cursed chests. Right-click an arrow to lock or unlock it. The original LevelOfCertainty artwork uses 108 directions.
 
 Use <> on Character stats to switch between stacked and side-by-side layouts. Unlock the target frame to position the boss preview.
+
+0.2.25: retain suppression of rendering regions of both native StatusBars; preserve values and restore region opacity on /locvisual plates opt-out. Remove temporary diagnostics and opacity hook.
+
+0.2.26: restore Azerite-aware nameplate opacity and original backdrop alpha; disable fallback enemy markers on opt-out. Chest markers unchanged.
