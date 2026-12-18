@@ -16,7 +16,7 @@ local function showSpellTooltip(f)
  local s=f.spellData
  if not s then return end
  local id=tonumber(s.spell)
- local name=id and GetSpellInfo(id)
+ local name=id and LevelOfCertaintySpellMetadata.Get(id)
  GameTooltip:SetOwner(f,"ANCHOR_TOP")
  local populated=false
  if id and GameTooltip.SetSpellByID then
@@ -80,7 +80,7 @@ local function setPic(f,s)
  local old=f.spellData
  f.spellData=s
  if tooltipSlot==f and old and (old.spell~=s.spell or old.key~=s.key or old.rank~=s.rank) then showSpellTooltip(f) end
- local _,_,path=GetSpellInfo(tonumber(s.spell) or 0)
+ local _,path=LevelOfCertaintySpellMetadata.Get(s.spell)
  path=path or s.icon or "INV_Misc_QuestionMark"
  if not string.find(path,"\\",1,true) then path=icons..path end
  if f.path~=path then f.pic:SetTexture(path); f.path=path end
@@ -145,7 +145,7 @@ local function recommend(hand,list)
       gain=gain+math.min(v,math.max(0,cap-crit))/(1+crit)
      end
     end
-    local name=GetSpellInfo(tonumber(s.spell) or 0)
+    local name=LevelOfCertaintySpellMetadata.Get(s.spell)
     local gear=matchesGear(name,s.key)
     local score=(.8*share+.2*base)*gain*(gear and 1.08 or 1)
     if not best or score>best then
