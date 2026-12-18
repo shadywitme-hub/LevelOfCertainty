@@ -52,11 +52,7 @@ local function slot(i,small)
  f.pic=f:CreateTexture(nil,"ARTWORK"); f.pic:SetPoint("CENTER",f,"CENTER",0,0); f.pic:SetSize(size-2,size-2)
  f.pic:SetTexCoord(.07,.93,.07,.93)
  if not small then
-  f.cd=CreateFrame("Cooldown",nil,f,"CooldownFrameTemplate"); f.cd:SetAllPoints(f); f.cd:EnableMouse(false)
-  local overlay=CreateFrame("Frame",nil,f); overlay:SetAllPoints(f); overlay:SetFrameLevel(f:GetFrameLevel()+2); overlay:EnableMouse(false)
-  f.rank=makeText(overlay,"TOPLEFT",1,-1,11)
-  f.time=makeText(overlay,"CENTER",0,0,13); f.time:SetTextColor(1,1,1)
-  f.border=f:CreateTexture(nil,"BACKGROUND"); f.border:SetAllPoints(f); f.border:SetTexture("Interface\\ChatFrame\\ChatFrameBackground"); f.border:SetVertexColor(1,.8,.21,1)
+  f.rank=makeText(f,"TOPLEFT",1,-1,11)
   f.plus=CreateFrame("Frame",nil,f); f.plus:SetSize(16,16); f.plus:SetPoint("TOPRIGHT",f,"TOPRIGHT",1,2)
   f.plus:SetFrameLevel(f:GetFrameLevel()+4); f.plus:EnableMouse(true)
   local sign=makeText(f.plus,"CENTER",0,0,19); sign:SetText("+"); sign:SetTextColor(1,.94,.18)
@@ -200,20 +196,9 @@ local function paint()
  for _,s in ipairs(AZS_SPELLS or {}) do if not known[s.key or s.spell] then list[#list+1]=s end end
  local w=math.max(1,#list)*43-3
  if bar:GetWidth()~=w then bar:SetWidth(w) end
- local stamp=tonumber(rawget(_G,"AZS_SPELLS_AT")) or tonumber(AZS_SPELLS_UPDATED) or now
  for i,s in ipairs(list) do
   local f=active[i] or slot(i,false); active[i]=f
   setPic(f,s); f.rank:SetText(s.rank or "")
-  local left=math.max(0,(tonumber(s.cd) or 0)-(now-stamp))
-  local duration=tonumber(s.cdmax) or 0
-  local finish=stamp+(tonumber(s.cd) or 0)
-  if f.finish~=finish or f.duration~=duration then
-   f.finish,f.duration=finish,duration
-   if left>0 and duration>0 then f.cd:SetCooldown(finish-duration,duration) else f.cd:SetCooldown(0,0) end
-  end
-  if left>0 and duration>0 then f.cd:Show() else f.cd:Hide() end
-  f.time:SetText(left>0 and string.format(left<10 and "%.1f" or "%.0f",left) or "")
-  if left>0 then f.border:Hide() else f.border:Show() end
  end
  for i=#list+1,#active do active[i]:Hide() end
  gold:SetText("Gold "..tostring(r.gold or 0)); price:SetText("Chest "..tostring(r.cache or "--"))

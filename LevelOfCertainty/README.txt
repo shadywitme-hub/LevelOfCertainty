@@ -30,7 +30,7 @@ Top-right lock controls movement and resizing. Drag the lower-right corner when 
 
 Other displays
 /locframes toggles player, hostile target, party and boss frames. Boss uses a generic portrait when no unit token is available. Your purple bar shows run XP. Party and hostile frames show health only. Only run rings, trinkets and amulets appear above your frame. Aura and gear coverage depend on available client fields. Auras are limited to fit the row.
-/locaction toggles the automatic spell tracker. The upper small icon is the active racial and the lower one is the passive racial. Missing picks leave the corresponding slot blank. Gold and chest price use run values. No additional currency is guessed.
+/locaction toggles the automatic spell tracker. Spell icons remain fully visible during cooldowns; no cooldown countdown or sweep is shown. Cooldown data is still used for upgrade recommendations. The upper small icon is the active racial and the lower one is the passive racial. Missing picks leave the corresponding slot blank. Gold and chest price use run values. No additional currency is guessed.
 Padlock controls both movement and scaling. Drag the unlocked frame or use its corner grip. Keep the bundled UI enabled. Matching native displays are put away automatically while their replacements are visible.
 /lochud native restores the original HUD alongside the addon. /lochud auto resumes automatic hiding. /lochud status reports the active changes. Reborn layout edit mode temporarily restores the original displays.
 Check player and target bars, spells, resources and Damage Done in Proving Grounds. Toggle both addon meters off to check restoration, then turn Current back on.

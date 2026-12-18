@@ -1,5 +1,9 @@
 # LevelOfCertainty
 
+## Unreleased
+
+- Removed visual spell cooldown countdowns and sweeps; icons remain fully visible, and cooldown data for upgrade recommendations is unchanged.
+
 ## 0.2.26-alpha
 
 - Fixed native nameplate flashes during combat by suppressing both native StatusBar rendering layers without changing health values.
