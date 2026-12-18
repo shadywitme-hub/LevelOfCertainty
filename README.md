@@ -2,7 +2,7 @@
 
 A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 
-**Current source: v0.2.26-alpha** · **[Release downloads](https://github.com/shadywitme-hub/LevelOfCertainty/releases)** · [Gameplay screenshots](https://github.com/shadywitme-hub/LevelOfCertainty/releases/tag/v0.2.19-alpha)
+**Current source: v0.2.27-alpha** · **[Release downloads](https://github.com/shadywitme-hub/LevelOfCertainty/releases)** · [Gameplay screenshots](https://github.com/shadywitme-hub/LevelOfCertainty/releases/tag/v0.2.19-alpha)
 
 ## Features
 

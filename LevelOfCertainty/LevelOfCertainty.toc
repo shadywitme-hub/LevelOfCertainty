@@ -1,7 +1,7 @@
 ## Interface: 11200
 ## Title: LevelOfCertainty
 ## Author: Amidamaru
-## Version: 0.2.26-alpha
+## Version: 0.2.27-alpha
 ## Notes: Spell damage meters, world markers, timers and stats
 ## SavedVariables: LevelOfCertaintyDB
 LevelOfCertainty.lua

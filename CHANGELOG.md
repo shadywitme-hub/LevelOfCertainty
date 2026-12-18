@@ -1,6 +1,6 @@
 # LevelOfCertainty
 
-## Unreleased
+## 0.2.27-alpha
 
 - Cache complete spell names and icons in memory by spell ID; retry incomplete lookups and clear the cache on world entry and spellbook changes.
 - Removed visual spell cooldown countdowns and sweeps; icons remain fully visible, and cooldown data for upgrade recommendations is unchanged.

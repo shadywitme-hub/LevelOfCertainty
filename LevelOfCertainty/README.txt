@@ -1,4 +1,4 @@
-LevelOfCertainty 0.2.26-alpha by Amidamaru
+LevelOfCertainty 0.2.27-alpha by Amidamaru
 Azeroth Survivors Reborn • GPL-3.0 • See LICENSE in the ZIP.
 Spell tracker: hover main spells and active/passive racial icons for tooltips. Native spell details are used when supported; otherwise available ability information is shown. Upgrade + tooltips remain separate.
 Back up your existing addon folder outside AddOns. Install this ZIP's LevelOfCertainty folder inside AddOns. Keep SavedVariables. No separate SDK, Observer, or Survivor UI installation needed. Uses the game's bundled APIs.
