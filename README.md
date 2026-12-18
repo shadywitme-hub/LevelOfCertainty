@@ -2,7 +2,7 @@
 
 A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 
-**First public alpha in preparation.** The installable ZIP will appear under [Releases](https://github.com/shadywitme-hub/LevelOfCertainty/releases).
+**[Download v0.2.19-alpha (ZIP)](https://github.com/shadywitme-hub/LevelOfCertainty/releases/download/v0.2.19-alpha/LevelOfCertainty_0.2.19-alpha.zip)** · [Screenshots and release notes](https://github.com/shadywitme-hub/LevelOfCertainty/releases/tag/v0.2.19-alpha)
 
 ## Features
 
@@ -15,7 +15,7 @@ A standalone interface for Azeroth Survivors Reborn by **Amidamaru**.
 
 ## Installation
 
-1. Once available, download the LevelOfCertainty ZIP under **Assets**. Skip the two source code archives.
+1. Download `LevelOfCertainty_0.2.19-alpha.zip` using the link above or under **Assets** on the release page.
 2. Extract the folder so the file path ends in `Interface/AddOns/LevelOfCertainty/LevelOfCertainty.toc`.
 3. Restart Reborn, enable LevelOfCertainty and enter a run. Keep the bundled UI enabled. No other third-party addon is required.
 
