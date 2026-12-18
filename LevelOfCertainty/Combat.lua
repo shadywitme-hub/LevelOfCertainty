@@ -56,7 +56,7 @@ local function emit(g)
  local data=ui.meter.overall
  local item=data and data.byKey[g.key]
  local path=item and item.icon
- if not path and g.spell and GetSpellInfo then local _,_,icon=GetSpellInfo(g.spell); path=icon end
+ if not path and g.spell then local _,icon=LevelOfCertaintySpellMetadata.Get(g.spell); path=icon end
  path=path or "Interface\\Icons\\Ability_MeleeDamage"
  if not string.find(path,"\\",1,true) then path="Interface\\Icons\\"..path end
  f.pic:SetTexture(path)

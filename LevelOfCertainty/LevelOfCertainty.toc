@@ -5,6 +5,7 @@
 ## Notes: Spell damage meters, world markers, timers and stats
 ## SavedVariables: LevelOfCertaintyDB
 LevelOfCertainty.lua
+SpellMetadata.lua
 Visuals.lua
 
 Frames.lua
